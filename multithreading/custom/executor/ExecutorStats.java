@@ -24,14 +24,17 @@ public class ExecutorStats {
 
     public void incrementFinished() {
         finishedTasks.incrementAndGet();
+        decrementActive();
     }
 
     public void incrementFailed() {
         failedTasks.incrementAndGet();
+        decrementActive();
     }
 
     public void incrementRejected() {
         rejectedTasks.incrementAndGet();
+        decrementActive();
     }
 
     @Override

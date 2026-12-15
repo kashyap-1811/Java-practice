@@ -37,7 +37,7 @@ public class Task implements Runnable {
         LocalDateTime startTime = LocalDateTime.now();
 
         try {
-            Thread.sleep(200);
+            Thread.sleep(500);
         } catch (InterruptedException e) {
             // Preserve interrupt status for the caller/worker loop.
             Thread.currentThread().interrupt();

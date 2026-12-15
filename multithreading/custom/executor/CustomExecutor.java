@@ -21,7 +21,9 @@ import java.util.concurrent.locks.ReentrantLock;
 public class CustomExecutor {
     private static final int DEFAULT_WORKER_COUNT = 3;
     private static final int DEFAULT_QUEUE_CAPACITY = 5;
-    /** Sentinel task enqueued during graceful shutdown to signal workers to exit. */
+    /**
+     * Sentinel task enqueued during graceful shutdown to signal workers to exit.
+     */
     private static final Task POISON_PILL = new Task("POISON-PILL");
 
     private final int workerCount;
@@ -36,7 +38,7 @@ public class CustomExecutor {
      * Creates a {@code CustomExecutor} with default settings (3 workers, queue
      * capacity 5).
      */
-    CustomExecutor() {
+    public CustomExecutor() {
         this(DEFAULT_WORKER_COUNT, DEFAULT_QUEUE_CAPACITY);
     }
 
@@ -50,11 +52,11 @@ public class CustomExecutor {
      * @throws IllegalArgumentException if {@code workerCount <= 0} or
      *                                  {@code queueSize <= 0}
      */
-    CustomExecutor(int workerCount, int queueSize) {
+    public CustomExecutor(int workerCount, int queueSize) {
         if (workerCount <= 0 || queueSize <= 0) {
             throw new IllegalArgumentException("Illegal value of workerCount or queueSize");
         }
-        
+
         this.workerCount = workerCount;
         this.queueSize = queueSize;
         this.executorStats = new ExecutorStats();
@@ -75,7 +77,7 @@ public class CustomExecutor {
      *
      * @param task the task to enqueue for execution
      * @return {@code true} if the task was accepted into the queue; {@code false}
-     *         if rejected
+     * if rejected
      * @throws RejectedExecutionException if the executor has already been closed
      */
     public boolean submit(Task task) {
@@ -91,9 +93,7 @@ public class CustomExecutor {
             System.out.println(task.getTaskName() + " status: " + task.getStatus());
             executorStats.incrementActive();
 
-            boolean taskResult = taskQueue.offer(task);
-            executorStats.decrementActive();
-            return taskResult;
+            return taskQueue.offer(task);
         } finally {
             lock.unlock();
         }
