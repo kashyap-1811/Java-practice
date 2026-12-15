@@ -9,12 +9,12 @@ enum Color {
     GREEN,
     YELLOW,
     ORANGE,
-    RED;
+    RED
 }
 
 class EnumDemo {
     public static void main(String[] args) {
-        Color[] colors = Color.class.getEnumConstants();
+        Color[] colors = Color.values();
         for (Color color : colors) {
             System.out.print(color + " ");
         }

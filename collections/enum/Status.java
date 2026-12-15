@@ -1,4 +1,4 @@
-package collections.enums;
+package collections.enum;
 
 enum Status {
     SUCCESS(200),
@@ -8,7 +8,7 @@ enum Status {
     private final int code;
 
     Status(int code) {
-        this.code = code;  // private constructor
+        this.code = code;
     }
 
     public int getCode() {
@@ -18,10 +18,10 @@ enum Status {
 
 class StatusDemo {
     public static void main(String[] args) {
-        System.out.println(Status.SUCCESS.getCode());  // Output: 200
+        System.out.println(Status.SUCCESS.getCode());
 
-        for (Status s : Status.values()) {
-            System.out.println(s + " - Index: " + s.ordinal());
+        for (Status status : Status.values()) {
+            System.out.println(status + " - Index: " + status.ordinal());
         }
     }
 }
