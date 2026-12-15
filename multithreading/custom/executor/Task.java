@@ -21,7 +21,7 @@ public class Task implements Runnable {
      *
      * @param taskName human-readable name for logging and identification
      */
-    Task(String taskName) {
+    public Task(String taskName) {
         this.id = UUID.randomUUID();
         this.taskName = taskName;
         this.status = TaskStatus.SUBMITTED;
