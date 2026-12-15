@@ -49,6 +49,6 @@ public class ForkJoin {
         int result = pool.submit(task).join();
         System.out.println(result);
 
-        pool.close();
+        pool.shutdown();
     }
 }
