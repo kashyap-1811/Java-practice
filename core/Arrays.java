@@ -1,3 +1,5 @@
+package core;
+
 import java.util.Arrays;
 import java.util.Collections;
 
@@ -16,7 +18,7 @@ class Array {
 
         System.out.println(Arrays.deepToString(jagged));
 
-        Integer[] numbers = {9,3,1,45,14,-1,0,53,-11,-99};
+        Integer[] numbers = {9, 3, 1, 45, 14, -1, 0, 53, -11, -99};
         Arrays.sort(numbers, Collections.reverseOrder());
         System.out.println("Descending sort: " + Arrays.toString(numbers));
 
@@ -31,7 +33,7 @@ class Array {
 
 class ArrayCopy {
     public static void main(String[] args) {
-        Integer[] numbers = {9,3,1,45,14,-1,0,53,-11,-99};
+        Integer[] numbers = {9, 3, 1, 45, 14, -1, 0, 53, -11, -99};
         Integer[] copy = new Integer[numbers.length];
 
         // method 1:

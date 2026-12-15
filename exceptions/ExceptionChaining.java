@@ -1,3 +1,5 @@
+package exceptions;
+
 class ExceptionChaining {
     public static void main(String[] args) {
         try {

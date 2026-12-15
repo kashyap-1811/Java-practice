@@ -1,3 +1,5 @@
+package collections.comparable;
+
 import java.util.Arrays;
 
 class StudentComparableExample implements Comparable<StudentComparableExample> {

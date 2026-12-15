@@ -1,3 +1,5 @@
+package oop;
+
 class Teacher {
     String name;
     Teacher(String name) { this.name = name; }

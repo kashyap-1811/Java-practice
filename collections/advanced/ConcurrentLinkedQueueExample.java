@@ -1,3 +1,5 @@
+package collections.advanced;
+
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 public class ConcurrentLinkedQueueExample {

@@ -1,3 +1,5 @@
+package collections.advanced;
+
 import java.util.WeakHashMap;
 
 class WeakHashMapExample {

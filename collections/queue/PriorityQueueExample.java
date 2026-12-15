@@ -1,4 +1,6 @@
-import java.util.*;
+package collections.queue;
+
+import java.util.PriorityQueue;
 
 public class PriorityQueueExample {
     public static void main(String[] args) {

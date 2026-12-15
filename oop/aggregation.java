@@ -1,6 +1,11 @@
+package oop;
+
 class Department {
     String name;
-    Department(String name) { this.name = name; }
+
+    Department(String name) {
+        this.name = name;
+    }
 }
 
 class Teacher2 {

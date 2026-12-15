@@ -1,3 +1,5 @@
+package core;
+
 class Person {
     String name;
     Integer[] marks;
@@ -15,9 +17,11 @@ class Person {
     public String getName() {
         return name;
     }
+
     public void setName(String name) {
         this.name = name;
     }
+
     public Integer[] getMarks() {
         return marks;
     }

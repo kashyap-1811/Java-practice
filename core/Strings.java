@@ -1,3 +1,5 @@
+package core;
+
 class Strings {
     public static void main(String[] args) {
         String name = "Kashyap Rupareliya";
@@ -6,7 +8,7 @@ class Strings {
         System.out.println(name.length());
         System.out.println(name.toUpperCase());
         System.out.println(name.toLowerCase());
-        System.out.println(name.substring(0,7));
+        System.out.println(name.substring(0, 7));
         System.out.println(name.substring(8));
 
         int num = 100;

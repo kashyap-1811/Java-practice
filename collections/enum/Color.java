@@ -1,3 +1,5 @@
+package collections.enums;
+
 import java.util.Random;
 
 enum Color {

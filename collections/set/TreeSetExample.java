@@ -1,3 +1,5 @@
+package collections.set;
+
 import java.util.TreeSet;
 
 class TreeSetExample {

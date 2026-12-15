@@ -1,10 +1,13 @@
 # Java Practice
 
 A personal Java learning repository for practicing core language concepts, object-oriented programming, the Java
-Collections Framework, and coding exercises from [Exercism](https://exercism.org/tracks/java).
+Collections Framework, multithreading, exception handling, and coding exercises
+from [Exercism](https://exercism.org/tracks/java).
 
-The repository combines standalone examples with solutions synchronized from the Exercism Java track. It is intended for
-learning and experimentation rather than as a production library.
+The repository combines standalone examples with solutions synchronized from the Exercism Java track. Standalone
+examples
+use Java packages based on their source directories; Exercism sources retain their expected layout and default package.
+This repository is intended for learning and experimentation rather than as a production library.
 
 ## Topics Covered
 
@@ -23,8 +26,9 @@ learning and experimentation rather than as a production library.
 - Sets: `HashSet`, `LinkedHashSet`, and `TreeSet`
 - Maps: `HashMap`, `LinkedHashMap`, `TreeMap`, and an LRU cache
 - Queues: `Queue`, `Deque`, and `PriorityQueue`
-- Iterators and list iterators
+- Generics, iterators, and list iterators
 - `Comparable` and `Comparator`
+- Concurrent collections, weak maps, and producer-consumer queues
 
 ### Object-Oriented Programming
 
@@ -34,18 +38,21 @@ learning and experimentation rather than as a production library.
 - Deep object cloning
 - `equals()`, `hashCode()`, and `toString()`
 
+### Exceptions
+
+- Exception chaining
+
+### Multithreading
+
+- Threads, `Runnable`, and thread methods
+- Concurrency, daemon threads, race conditions, and `ThreadLocal`
+- Concurrent file processing and producer-consumer patterns
+
 ### Exercism Java Solutions
 
-The `solutions/java` directory contains solutions synchronized from the Exercism Java track. Current exercises include:
-
-- Core concepts: `lasagna`, `hello-world`, and `cars-assemble`
-- Conditionals and comparisons: `leap`, `annalyns-infiltration`, and `booking-up-for-beauty`
-- Data types and collections: `bird-watcher`, `secrets`, and `squeaky-clean`
-- Classes and objects: `wizards-and-warriors`, `need-for-speed`, `remote-control-competition`
-- Interfaces and polymorphism: `tim-from-marketing`, `football-match-reports`, and `logs-logs-logs`
-- Problem-solving: `reverse-string`, `two-fer`, `dnd-character`, and `calculator-conundrum`
-
-In total, this repository currently contains 29 Exercism Java exercise folders.
+The `solutions/java` directory contains exercise solutions synchronized from the Exercism Java track. These files are
+intentionally left in Exercism's expected source layout and default package so they remain compatible with the exercise
+tests and sync workflow.
 
 Exercism provides language exercises with automated tests and community mentoring. Each exercise is designed to build a
 specific Java concept while encouraging well-structured, idiomatic solutions.
@@ -53,37 +60,56 @@ specific Java concept while encouraging well-structured, idiomatic solutions.
 ## Repository Structure
 
 ```text
-Java-practice/
-├── core/       # Console I/O, strings, arrays, and basic classes
-├── collections/ # List, set, map, queue, iterator, and sorting examples
-├── oop/        # Abstraction and object relationship examples
-├── solutions/java/     # Solutions synced from the Exercism Java track
-└── .github/workflows/  # GitHub Actions used to automate solution pull requests
+java-mastery/
+├── collections/         # Collections examples organized by topic
+│   ├── advanced/
+│   ├── comparable/
+│   ├── enum/             # Uses the valid Java package collections.enums
+│   ├── generics/
+│   ├── iterators/
+│   ├── list/
+│   ├── map/
+│   ├── queue/
+│   └── set/
+├── core/                 # Console I/O, strings, arrays, and basic classes
+├── exceptions/           # Exception-handling examples
+├── multithreading/       # Threads and concurrency examples
+├── oop/                  # Object-oriented programming examples
+├── solutions/java/       # Solutions synced from the Exercism Java track
+└── .github/workflows/    # GitHub Actions for solution pull requests
 ```
+
+## Java Packages
+
+Standalone Java examples declare packages that correspond to their source directories, for example `collections.list`,
+`oop.abstraction`, and `multithreading.threadlocal`. The `collections/enum` directory maps to `collections.enums`
+because
+`enum` is a reserved Java keyword and cannot be used as a package name. Exercism solution files are excluded from this
+convention to preserve their upstream exercise structure.
 
 ## Running the Examples
 
 Use Java 17 or a compatible JDK.
 
-Run an example whose source file contains `main`:
+From the repository root, compile an example into `out` and run it using its fully qualified class name:
 
 ```bash
-javac collections/map/LRU.java
-java LRUDemo
+mkdir -p out
+javac -d out collections/list/ArrayListExample.java
+java -cp out collections.list.ArrayListExample
 ```
 
-For files containing multiple classes, compile them together with their directory:
+For examples that use several source files in the same package, compile them together:
 
 ```bash
-javac oop/abstraction/*.java
-java PaymentDemo
+javac -d out oop/abstraction/*.java
+java -cp out oop.abstraction.PaymentDemo
 ```
 
-Exercism exercise sources can be compiled directly when their exercise directory also contains the required supporting
-source files:
+Exercism sources retain the default package and can be compiled separately when needed:
 
 ```bash
-javac solutions/java/two-fer/1/src/main/java/Twofer.java
+javac -d out solutions/java/two-fer/1/src/main/java/Twofer.java
 ```
 
 ## Exercism Workflow

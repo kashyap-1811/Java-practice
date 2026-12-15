@@ -1,3 +1,5 @@
+package collections.list;
+
 /*
 Internal structure of LinkedList
 class Node<E> {
@@ -6,8 +8,6 @@ class Node<E> {
     Node<E> prev; // Pointer to previous
 }
 */
-
-import java.util.LinkedList;
 
 import java.util.LinkedList;
 

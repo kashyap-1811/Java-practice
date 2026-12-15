@@ -1,4 +1,7 @@
-import java.util.*;
+package collections.iterators;
+
+import java.util.ArrayList;
+import java.util.Iterator;
 
 class IteratorExample {
     public static void main(String[] args) {

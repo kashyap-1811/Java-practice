@@ -1,3 +1,5 @@
+package collections.enums;
+
 enum Status {
     SUCCESS(200),
     ERROR(500),
