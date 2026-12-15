@@ -1,4 +1,4 @@
-package collections.enum;
+package collections.enums;
 
 enum Status {
     SUCCESS(200),
